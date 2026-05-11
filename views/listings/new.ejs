@@ -1,0 +1,120 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 p-4 reveal-on-scroll">
+    <h3 class="mb-4 text-center">Create a New Listing</h3>
+
+    <form method="POST" action="/listings" class="row g-3 needs-validation" novalidate enctype="multipart/form-data">
+
+      <!-- Title -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input 
+            type="text" 
+            name="listing[title]" 
+            class="form-control" 
+            id="title" 
+            placeholder="Title"
+            required>
+          <label for="title">Title</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="col-12">
+        <div class="form-floating">
+          <textarea 
+            name="listing[description]" 
+            class="form-control" 
+            id="description" 
+            placeholder="Description"
+            style="height:120px"
+            required></textarea>
+          <label for="description">Description</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a description.</div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input 
+            type="file" 
+            name="listing[image]" 
+            class="form-control" 
+            id="image" 
+            placeholder="Image URL"
+            required>
+          <label for="image">Upload An  Image</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid Image Extension(JPG , PNG).</div>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="col-md-3">
+        <div class="form-floating">
+          <input 
+            type="number" 
+            name="listing[price]" 
+            class="form-control" 
+            id="price" 
+            placeholder="Price"
+            min="0"
+            required>
+          <label for="price">Price (₹)</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
+      </div>
+
+      <!-- Country -->
+      <div class="col-md-3">
+        <div class="form-floating">
+          <input 
+            type="text" 
+            name="listing[country]" 
+            class="form-control" 
+            id="country" 
+            placeholder="Country"
+            required>
+          <label for="country">Country</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input 
+            type="text" 
+            name="listing[location]" 
+            class="form-control" 
+            id="location" 
+            placeholder="Location"
+            required>
+          <label for="location">Location</label>
+
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a location.</div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-12 text-center mt-3">
+        <button type="submit" class="btn btn-primary px-4">Add Listing</button>
+        <a href="/listings" class="btn btn-outline-secondary px-4 ms-2">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>

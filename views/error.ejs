@@ -1,0 +1,12 @@
+<% layout("boilerplate") %>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2 text-center">
+        <div class="card shadow-lg border-0 p-5">
+            <h1 class="display-1 fw-bold text-danger">Oops!</h1>
+            <p class="fs-4 text-secondary">Error <%= statusCode %> - <%= message %></p>
+            <p class="text-muted">If you think this is a bug, try refreshing or head back to the main page.</p>
+            <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+        </div>
+    </div>
+</div>

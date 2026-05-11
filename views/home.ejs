@@ -1,0 +1,57 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="home-hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <h1 class="display-4 fw-bold typing-effect">Book the world’s best stays</h1>
+    <p class="lead text-white-75">Search unique homes, boutique hotels, and inspiring experiences — just like Airbnb.</p>
+
+    <form action="/listings" method="GET" class="hero-search-form row g-3 justify-content-center mt-4">
+      <div class="col-12 col-md-5">
+        <input type="search" name="search" class="form-control form-control-lg" placeholder="Where are you going?" aria-label="Search location">
+      </div>
+      <div class="col-12 col-md-2">
+        <input type="date" name="checkIn" class="form-control form-control-lg" placeholder="Check in">
+      </div>
+      <div class="col-12 col-md-2">
+        <input type="date" name="checkOut" class="form-control form-control-lg" placeholder="Check out">
+      </div>
+      <div class="col-12 col-md-2">
+        <input type="number" name="guests" class="form-control form-control-lg" min="1" placeholder="Guests">
+      </div>
+      <div class="col-12 col-md-1 d-grid">
+        <button type="submit" class="btn btn-primary btn-lg">Search</button>
+      </div>
+    </form>
+
+    <div class="mt-5 row g-3 justify-content-center text-center text-white-75">
+      <div class="col-6 col-md-3 feature-pill">Entire homes</div>
+      <div class="col-6 col-md-3 feature-pill">Unique stays</div>
+      <div class="col-6 col-md-3 feature-pill">Family-friendly</div>
+      <div class="col-6 col-md-3 feature-pill">Last-minute</div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="feature-card shadow-sm p-4 rounded-4 reveal-on-scroll">
+        <h3 class="fw-bold">Modern stays</h3>
+        <p class="text-muted">Browse clean, modern listings built for long stays and short getaways.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card shadow-sm p-4 rounded-4 reveal-on-scroll">
+        <h3 class="fw-bold">Host with confidence</h3>
+        <p class="text-muted">Create your own listing and share your favorite place with guests from around the world.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card shadow-sm p-4 rounded-4 reveal-on-scroll">
+        <h3 class="fw-bold">Smooth browsing</h3>
+        <p class="text-muted">Enjoy responsive layouts, filter tools, and fast search built into the experience.</p>
+      </div>
+    </div>
+  </div>
+</div>

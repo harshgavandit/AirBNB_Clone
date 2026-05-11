@@ -1,0 +1,129 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="listings-hero py-5 bg-light rounded-4 shadow-sm mb-5">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold mb-3">Find the perfect stay for your next trip</h1>
+        <p class="lead text-muted">Search verified listings, filter by location and budget, and discover stays designed for every travel style.</p>
+      </div>
+      <div class="col-lg-5">
+        <form action="/listings" method="GET" class="row g-2">
+          <div class="col-12">
+            <label for="search" class="form-label small text-uppercase text-muted">Search</label>
+            <input id="search" type="search" name="search" value="<%= filters.search || "" %>" class="form-control form-control-lg" placeholder="Search stays, city, or country">
+          </div>
+          <div class="col-sm-6">
+            <label for="location" class="form-label small text-uppercase text-muted">Location</label>
+            <input id="location" type="text" name="location" value="<%= filters.location || "" %>" class="form-control" placeholder="City or region">
+          </div>
+          <div class="col-sm-6">
+            <label for="country" class="form-label small text-uppercase text-muted">Country</label>
+            <select id="country" name="country" class="form-select">
+              <option value="">Any country</option>
+              <% countries.forEach(countryOption => { %>
+                <option value="<%= countryOption %>" <%= filters.country === countryOption ? 'selected' : '' %>><%= countryOption %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label for="minPrice" class="form-label small text-uppercase text-muted">Min price</label>
+            <input id="minPrice" type="number" name="minPrice" value="<%= filters.minPrice || "" %>" class="form-control" min="0" placeholder="₹0">
+          </div>
+          <div class="col-sm-6">
+            <label for="maxPrice" class="form-label small text-uppercase text-muted">Max price</label>
+            <input id="maxPrice" type="number" name="maxPrice" value="<%= filters.maxPrice || "" %>" class="form-control" min="0" placeholder="₹9999">
+          </div>
+          <div class="col-md-8">
+            <label for="sort" class="form-label small text-uppercase text-muted">Sort by</label>
+            <select id="sort" name="sort" class="form-select">
+              <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+              <option value="priceLow" <%= filters.sort === 'priceLow' ? 'selected' : '' %>>Price: low to high</option>
+              <option value="priceHigh" <%= filters.sort === 'priceHigh' ? 'selected' : '' %>>Price: high to low</option>
+            </select>
+          </div>
+          <div class="col-md-4 d-grid align-self-end">
+            <button class="btn btn-primary btn-lg" type="submit">Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Available stays</h2>
+      <p class="text-muted mb-0"><%= listings.length %> <%= listings.length === 1 ? 'property' : 'properties' %> available</p>
+    </div>
+    <a href="/listings/new" class="btn btn-success btn-lg">
+      <i class="fas fa-plus me-2"></i>List your space
+    </a>
+  </div>
+
+  <% if (listings.length === 0) { %>
+    <div class="text-center py-5 rounded-4 border border-dashed border-secondary bg-white">
+      <i class="fas fa-map-marker-alt fa-3x text-secondary mb-3"></i>
+      <h4 class="mb-2">No matching listings found</h4>
+      <p class="text-muted">Try different search terms or remove some filters.</p>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      <% for (let listing of listings) { %>
+        <% const imgUrl = listing.image && listing.image.url ? listing.image.url : "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80"; %>
+        <div class="col">
+          <div class="card listing-card h-100 border-0 shadow-sm overflow-hidden reveal-on-scroll">
+            <a href="/listings/<%= listing._id %>" class="text-decoration-none text-reset">
+              <div class="position-relative">
+                <img src="<%= imgUrl %>" alt="<%= listing.title %>" class="card-img-top" style="height: 220px; object-fit: cover;">
+                <div class="card-img-overlay d-flex justify-content-between align-items-start p-3">
+                  <span class="badge bg-dark bg-opacity-75"><i class="fas fa-home me-2"></i>Entire place</span>
+                  <span class="badge bg-primary bg-opacity-90">₹<%= listing.price.toLocaleString('en-IN') %>/night</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="text-muted mb-1 small"><i class="fas fa-map-marker-alt me-1"></i><%= listing.location %>, <%= listing.country %></p>
+                <h5 class="card-title fw-bold mb-2"><%= listing.title %></h5>
+                <p class="card-text text-muted mb-3"><%= listing.description && listing.description.length > 100 ? listing.description.slice(0, 100) + '...' : listing.description %></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-secondary small">Hosted by <strong><%= listing.owner ? listing.owner.username : 'Host' %></strong></span>
+                  <span class="text-primary fw-semibold">View</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<style>
+  .listings-hero {
+    background: linear-gradient(135deg, #eef7ff 0%, #ffffff 100%);
+    border-radius: 24px;
+  }
+  .hero-search-form .form-control,
+  .hero-search-form .form-select {
+    border-radius: 1rem;
+    box-shadow: inset 0 6px 18px rgba(31, 44, 71, 0.08);
+  }
+  .hero-search-form .btn {
+    border-radius: 1rem;
+  }
+  .listing-card {
+    border-radius: 1.5rem;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+  .listing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  }
+  .card-img-overlay {
+    pointer-events: none;
+  }
+  .card-img-overlay .badge {
+    backdrop-filter: blur(10px);
+  }
+</style>
